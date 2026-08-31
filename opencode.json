@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1",
+        "apiKey": "ollama",
+        "timeout": false,
+        "headerTimeout": 600000,
+        "chunkTimeout": 300000
+      },
+      "models": {
+        "gemma4:12b-oc": {
+          "name": "Gemma4 12B (64k ctx)",
+          "tool_call": true,
+          "reasoning": false,
+          "attachment": false,
+          "limit": { "context": 65536, "output": 16384 },
+          "cost": { "input": 0, "output": 0 }
+        }
+      }
+    }
+  },
+  "model": "ollama/gemma4:12b-oc",
+  "small_model": "ollama/gemma4:12b-oc"
+}
